@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+  <title>BTC Chart & Supply/Demand Zones — BTC Signal Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">₿</span><span>BTC <b>SIGNAL CENTER</b><small>KALSHI · 15 MINUTES</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="/">Overview</a><a class="nav-link active" href="/chart.html">Chart & Zones</a></nav>
+    <div class="top-right"><span class="live-dot"></span><span id="chart-connection">CONNECTING</span><span class="mono" id="chart-clock">--:--:-- LOCAL</span></div>
+  </header>
+  <main>
+    <section class="intro chart-intro"><div><div class="eyebrow">MARKET STRUCTURE / LIVE BTC-USD</div><h1>Price action.<br><em>Key zones.</em></h1><p>Live Coinbase BTC-USD candles with automatically detected supply and demand areas. Zones are technical estimates, not guaranteed reversal levels.</p></div>
+      <div class="chart-price-pill"><small>LIVE BTC PRICE</small><b id="chart-price">—</b><span id="chart-price-change">Waiting for trades</span></div>
+    </section>
+    <section class="panel chart-panel">
+      <div class="chart-toolbar">
+        <div><div class="panel-head"><span>BTC-USD CANDLESTICK CHART</span><span class="source-tag" id="chart-source">COINBASE · LIVE</span></div><div class="chart-subtitle" id="chart-status">Loading historical candles…</div></div>
+        <div class="timeframes" role="group" aria-label="Chart timeframe"><button class="timeframe active" data-granularity="300">5m</button><button class="timeframe" data-granularity="60">1m</button><button class="timeframe" data-granularity="900">15m</button></div>
+      </div>
+      <div class="zone-legend"><span><i class="legend-swatch demand-swatch"></i> DEMAND ZONE</span><span><i class="legend-swatch supply-swatch"></i> SUPPLY ZONE</span><span class="zone-note" id="zone-count">Detecting zones…</span></div>
+      <div class="chart-wrap" id="chart-wrap"><div id="btc-chart"></div><canvas id="zone-overlay" aria-hidden="true"></canvas><div class="chart-loading" id="chart-loading">Connecting to Coinbase market data…</div></div>
+      <div class="chart-foot"><span>Zones use recent swing highs/lows and candle bodies.</span><span>Spot reference: Coinbase BTC-USD</span></div>
+    </section>
+    <section class="panel zone-alert-panel">
+      <div class="zone-alert-controls">
+        <div><div class="panel-head"><span>ZONE PROXIMITY ALERTS</span><span class="source-tag">HEURISTIC · NOT A TRADE SIGNAL</span></div><p class="micro-note">Get an on-page alert when BTC gets close to a stronger active zone. Optional browser notifications require permission.</p></div>
+        <div class="alert-actions"><label for="alert-distance">Alert within</label><select id="alert-distance"><option value="0.25">0.25%</option><option value="0.35" selected>0.35%</option><option value="0.50">0.50%</option><option value="0.75">0.75%</option><option value="1">1.00%</option></select><button id="enable-zone-notifications" class="subtle-button" type="button">Enable notifications</button></div>
+      </div>
+      <div id="zone-alert-banner" class="zone-alert-banner" hidden><span id="zone-alert-message">BTC is approaching a zone.</span><button id="dismiss-zone-alert" type="button" aria-label="Dismiss alert">Dismiss</button></div>
+    </section>
+    <section class="panel ranked-zones-panel">
+      <div class="panel-head"><span>STRONGEST ACTIVE ZONES</span><span class="source-tag">RANKED 1–5</span></div>
+      <div id="strong-zones" class="strong-zones-list"><div class="empty">Calculating zone strength…</div></div>
+      <p class="micro-note">Ratings combine pivot clustering, retests, follow-through after the pivot, and recency. A higher rating is a rule-based score, not a probability that price will reverse.</p>
+    </section>
+    <section class="chart-stats-grid">
+      <article class="panel chart-stat"><small>NEAREST DEMAND</small><b id="nearest-demand">—</b><span id="demand-distance">Waiting for zones</span></article>
+      <article class="panel chart-stat"><small>NEAREST SUPPLY</small><b id="nearest-supply">—</b><span id="supply-distance">Waiting for zones</span></article>
+      <article class="panel chart-stat"><small>LAST CANDLE</small><b id="last-candle-change">—</b><span id="last-candle-time">—</span></article>
+      <article class="panel chart-stat"><small>MARKET DATA</small><b id="chart-feed-health">—</b><span id="chart-last-update">—</span></article>
+    </section>
+    <section class="panel zone-explainer"><div class="panel-head"><span>HOW TO READ THE ZONES</span><span class="source-tag">AUTOMATIC DETECTION</span></div><div class="zone-explain-grid"><div><span class="legend-swatch demand-swatch"></span><b>Demand</b><p>Areas around recent swing lows where price previously moved upward. Price may react there, but it can also break through.</p></div><div><span class="legend-swatch supply-swatch"></span><b>Supply</b><p>Areas around recent swing highs where price previously moved downward. Treat them as areas of interest, not exact entry signals.</p></div></div><p class="micro-note">The zone detector is rule-based and experimental. It does not confirm institutional orders, order-flow imbalance, or future price direction. Confirm levels with volume and price action before making decisions.</p></section>
+    <footer><span>BTC SIGNAL CENTER · READ-ONLY</span><span>Chart data can lag or disconnect. Verify prices independently.</span><a class="footer-link" href="/">BACK TO OVERVIEW ↗</a></footer>
+  </main>
+</div>
+<script src="/chart.js"></script>
+</body>
+</html>
